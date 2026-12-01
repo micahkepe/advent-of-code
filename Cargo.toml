@@ -1,5 +1,5 @@
 [workspace]
-members = ["xtask", "2024", "2025"]
+members = ["xtask", "2024", "2025", "2026"]
 resolver = "3"
 
 [workspace.dependencies]
