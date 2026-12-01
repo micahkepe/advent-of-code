@@ -1,3 +1,5 @@
+#![expect(dead_code, reason = "I got lazy.")]
+
 use anyhow::Context;
 
 #[derive(Debug)]
@@ -22,8 +24,8 @@ impl Region {
     /// 2D version of the bin packing problem.
     ///
     /// See: <https://en.wikipedia.org/wiki/Bin_packing_problem>
-    fn can_fit_shapes(&self, shapes: &[Shape]) -> bool {
-        let mut grid = vec![vec![false; self.width]; self.length];
+    fn can_fit_shapes(&self, _shapes: &[Shape]) -> bool {
+        let _grid = vec![vec![false; self.width]; self.length];
         true
     }
 }

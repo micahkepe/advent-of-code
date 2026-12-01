@@ -2,3 +2,5 @@
 members = ["xtask", "2024", "2025"]
 resolver = "3"
 
+[workspace.dependencies]
+anyhow  = "1.0.105"
