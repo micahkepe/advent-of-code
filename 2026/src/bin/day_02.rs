@@ -1,6 +1,28 @@
-use std::path::Path;
+use std::{collections::HashMap, iter::repeat_n, path::Path};
 
 const WAYPOINTS: &str = "roygbv";
+
+fn optimal_program(original: &str) -> String {
+    let mut out = String::new();
+    let mut counter = HashMap::new();
+    for c in original.chars() {
+        *counter.entry(c).or_insert(0) += 1
+    }
+
+    let mut tack_on = |color: char| {
+        out.extend(repeat_n(color, *counter.get(&color).unwrap_or(&0)));
+    };
+
+    // bruh.
+    tack_on('r');
+    tack_on('v');
+    tack_on('b');
+    tack_on('g');
+    tack_on('y');
+    tack_on('o');
+
+    out
+}
 
 fn traveled_dist(program: &str) -> usize {
     let mut waypoints = WAYPOINTS.chars().cycle();
@@ -21,7 +43,7 @@ fn traveled_dist(program: &str) -> usize {
             has_moved = true
         }
 
-        println!("curr: {curr}, dist: {dist}")
+        // println!("curr: {curr}, dist: {dist}")
     }
 
     dist
@@ -37,12 +59,17 @@ fn main() -> anyhow::Result<()> {
     let dist = traveled_dist(contents);
     println!("part 1: {dist}");
 
+    // part 2
+    let opt = optimal_program(contents);
+    let opt_dist = traveled_dist(&opt);
+    println!("part 2: {opt_dist}");
+
     Ok(())
 }
 
 #[cfg(test)]
 mod test {
-    use crate::traveled_dist;
+    use crate::{optimal_program, traveled_dist};
 
     #[test]
     fn test_part1_example() {
@@ -53,6 +80,10 @@ mod test {
 
     #[test]
     fn test_part2_example() {
-        // TODO: fill me in
+        let program = "rybryb";
+        let program = optimal_program(program);
+        println!("optimal: {program}");
+        let dist = traveled_dist(&program);
+        assert_eq!(dist, 32)
     }
 }
