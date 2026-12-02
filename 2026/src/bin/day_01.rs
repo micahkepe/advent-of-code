@@ -47,7 +47,7 @@ fn main() -> anyhow::Result<()> {
 
     // part 2
     println!(
-        "part 1: {}",
+        "part 2: {}",
         sorted.iter().take(3).map(|&(value, _)| value).product::<usize>()
     );
 
