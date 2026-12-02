@@ -1,7 +1,11 @@
 #![expect(unused, reason = "template")]
 
+use std::path::Path;
+
 fn main() -> anyhow::Result<()> {
-    let _contents = std::fs::read_to_string("./data/day-<DAY>-input.txt")?;
+    let path =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("data/day-<DAY>-input.txt");
+    let _contents = std::fs::read_to_string(path)?;
 
     Ok(())
 }
