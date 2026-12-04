@@ -3,8 +3,11 @@ use std::path::Path;
 fn min_instructions(barcode: &str) -> usize {
     assert!(!barcode.is_empty());
 
+    let definite: Vec<_> =
+        barcode.chars().enumerate().filter(|(_, ch)| *ch != '?').collect();
+
     // k is program p's length
-    'search: for k in 1..barcode.len() {
+    'search: for k in 1..=barcode.len() {
         // Maps from { 0..k } -> seen character
         let mut seen: Vec<Option<char>> = vec![None; k];
 
@@ -12,15 +15,15 @@ fn min_instructions(barcode: &str) -> usize {
         //
         // k is valid iff. for all characters in the barcode, its index in
         // p (given by i mod k) is not already taken by another character.
-        for (i, ch) in barcode.chars().enumerate() {
-            if ch != '?' {
+        for (i, ch) in &definite {
+            if *ch != '?' {
                 let p_idx = i % k;
                 if let Some(should) = seen[p_idx]
-                    && should != ch
+                    && should != *ch
                 {
                     continue 'search;
                 } else {
-                    seen[p_idx] = Some(ch)
+                    seen[p_idx] = Some(*ch)
                 }
             }
         }
@@ -29,7 +32,7 @@ fn min_instructions(barcode: &str) -> usize {
 
     // NOTE: unreachable, search will always terminate since program of length
     // len(barcode) is trivially accepted.
-    barcode.len()
+    unreachable!("k = len(barcode) is always valid")
 }
 
 fn main() -> anyhow::Result<()> {
