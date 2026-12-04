@@ -42,6 +42,16 @@ fn main() -> anyhow::Result<()> {
         contents.trim().lines().fold(0, |sum, l| sum + min_instructions(l));
     println!("part 1: {part1}");
 
+    // part 2
+    let big_boi = contents
+        .trim()
+        .lines()
+        .map(|line| line.trim())
+        .collect::<Vec<_>>()
+        .join("");
+    let part2 = min_instructions(&big_boi);
+    println!("part 2: {part2}");
+
     Ok(())
 }
 
