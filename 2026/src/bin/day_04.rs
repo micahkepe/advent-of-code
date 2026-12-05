@@ -16,15 +16,13 @@ fn min_instructions(barcode: &str) -> usize {
         // k is valid iff. for all characters in the barcode, its index in
         // p (given by i mod k) is not already taken by another character.
         for (i, ch) in &definite {
-            if *ch != '?' {
-                let p_idx = i % k;
-                if let Some(should) = seen[p_idx]
-                    && should != *ch
-                {
-                    continue 'search;
-                } else {
-                    seen[p_idx] = Some(*ch)
-                }
+            let p_idx = i % k;
+            if let Some(should) = seen[p_idx]
+                && should != *ch
+            {
+                continue 'search;
+            } else {
+                seen[p_idx] = Some(*ch)
             }
         }
         return k;
