@@ -1,5 +1,6 @@
 use std::{
     collections::{HashSet, VecDeque},
+    iter::Iterator,
     path::Path,
 };
 
@@ -58,10 +59,10 @@ impl Op {
     }
 }
 
-fn expect_ch(
-    input: &mut std::iter::Peekable<std::str::Chars<'_>>,
-    expected: char,
-) -> anyhow::Result<()> {
+fn expect_ch<T>(input: &mut T, expected: char) -> anyhow::Result<()>
+where
+    T: Iterator<Item = char>,
+{
     match input.next() {
         Some(c) if c == expected => Ok(()),
         other => bail!("Expected '{expected}', got {other:?}"),
@@ -69,7 +70,7 @@ fn expect_ch(
 }
 
 fn parse_tok(tok: &str) -> anyhow::Result<Op> {
-    let mut input = tok.chars().peekable();
+    let mut input = tok.chars();
     expect_ch(&mut input, '[')?;
     match input.next() {
         Some('o') => {
