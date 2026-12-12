@@ -21,7 +21,6 @@ impl Predicate {
 }
 
 #[derive(Debug)]
-
 enum Instruction {
     AddStore { value: i64, pred: Predicate },
     SubStore { value: i64, pred: Predicate },
@@ -140,4 +139,3 @@ mod test {
         // TODO: fill me in
     }
 }
-
