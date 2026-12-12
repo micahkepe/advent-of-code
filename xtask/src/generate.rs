@@ -62,10 +62,16 @@ async fn get_day_year_data(day: u8, year: u16) -> anyhow::Result<String> {
     let url = format!("https://adventofcode.com/{year}/day/{day}/input");
     let client = reqwest::Client::new();
     let res = client.get(url).header("cookie", cookie_header).send().await?;
-    match res.error_for_status() {
-        Ok(res) => Ok(res.text().await?),
-        Err(e) => anyhow::bail!("Session cookie may be expired: {}", e),
+    let status = res.status();
+    let body = res.text().await?;
+    if !status.is_success() {
+        anyhow::bail!(
+            "HTTP {} from adventofcode.com: {}",
+            status,
+            body.trim()
+        );
     }
+    Ok(body)
 }
 
 /// Generates the solution template and fetches data using cookie credentials.
